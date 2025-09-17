@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fasting Planner - Spiritual Formation Companion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'garamond': ['EB Garamond', 'serif'],
+                        'inter': ['Inter', 'sans-serif']
+                    },
+                    colors: {
+                        'parchment': '#faf8f3',
+                        'deep-blue': '#1e40af',
+                        'ocean': '#0ea5e9',
+                        'sky': '#38bdf8'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-parchment font-inter text-gray-800 min-h-screen">
+    <div class="max-w-6xl mx-auto p-6">
+        <!-- Header with Daily Scripture -->
+        <header class="text-center mb-8 bg-white rounded-lg shadow-sm p-6 border border-gray-100">
+            <h1 class="text-3xl font-garamond font-medium text-deep-blue mb-4">Fasting Planner</h1>
+            <div class="max-w-2xl mx-auto">
+                <p class="font-garamond italic text-lg text-gray-700 mb-2" id="dailyVerse">
+                    "When you fast, do not look somber as the hypocrites do... But when you fast, put oil on your head and wash your face, so that it will not be obvious to others that you are fasting, but only to your Father, who is unseen."
+                </p>
+                <p class="text-sm text-gray-500 font-medium">Matthew 6:16-18</p>
+            </div>
+        </header>
+
+        <div class="grid lg:grid-cols-3 gap-6">
+            <!-- Plan Creation Section -->
+            <div class="lg:col-span-1">
+                <div class="bg-white rounded-lg shadow-sm p-6 border border-gray-100 mb-6">
+                    <h2 class="text-xl font-garamond font-medium text-deep-blue mb-4">Create Fasting Plan</h2>
+                    
+                    <form id="fastingForm" class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Type of Fast</label>
+                            <select id="fastType" class="w-full p-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-deep-blue focus:border-transparent">
+                                <option value="full-food">Full Food Fast</option>
+                                <option value="partial-food">Partial Food Fast</option>
+                                <option value="daniel">Daniel Fast</option>
+                                <option value="digital">Digital Fast</option>
+                                <option value="media">Media Fast</option>
+                                <option value="custom">Custom Fast</option>
+                            </select>
+                        </div>
+
+                        <div id="customFastInput" class="hidden">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Custom Fast Description</label>
+                            <input type="text" id="customFastText" placeholder="Describe your custom fast..." class="w-full p-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-deep-blue focus:border-transparent">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Duration</label>
+                            <select id="duration" class="w-full p-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-deep-blue focus:border-transparent">
+                                <option value="12-hours">12 Hours</option>
+                                <option value="24-hours">24 Hours</option>
+                                <option value="3-days">3 Days</option>
+                                <option value="7-days">7 Days</option>
+                                <option value="21-days">21 Days (Daniel Fast)</option>
+                                <option value="40-days">40 Days (Lenten)</option>
+                                <option value="custom-duration">Custom Duration</option>
+                            </select>
+                        </div>
+
+                        <div id="customDurationInput" class="hidden">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Custom Duration</label>
+                            <input type="number" id="customDurationDays" placeholder="Number of days" min="1" class="w-full p-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-deep-blue focus:border-transparent">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Start Date</label>
+                            <input type="date" id="startDate" class="w-full p-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-deep-blue focus:border-transparent">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Prayer Focus / Purpose</label>
+                            <textarea id="purpose" rows="3" placeholder="What is the purpose of this fast? What are you seeking God for?" class="w-full p-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-deep-blue focus:border-transparent resize-none"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full bg-deep-blue text-white py-3 px-4 rounded-lg hover:bg-blue-700 transition-colors font-medium">
+                            Begin Fasting Journey
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Encouragement Section -->
+                <div class="bg-gradient-to-br from-deep-blue to-ocean text-white rounded-lg p-6">
+                    <h3 class="font-garamond text-lg font-medium mb-3">Daily Encouragement</h3>
+                    <p class="font-garamond italic text-blue-100 mb-2" id="encouragementText">
+                        "Fasting is not a tool to pry things out of God's hands or to force God to do our bidding. Fasting is God's chosen way of taking the prayerful heart to deeper levels."
+                    </p>
+                    <p class="text-sm text-blue-200">- Richard Foster</p>
+                </div>
+            </div>
+
+            <!-- Calendar & Tracker Section -->
+            <div class="lg:col-span-2">
+                <div class="bg-white rounded-lg shadow-sm p-6 border border-gray-100 mb-6">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-xl font-garamond font-medium text-deep-blue">Your Fasting Journey</h2>
+                        <button id="clearAll" class="text-sm text-gray-500 hover:text-red-500 transition-colors">Clear All</button>
+                    </div>
+
+                    <div id="activeFasts" class="space-y-4">
+                        <!-- Active fasts will be displayed here -->
+                    </div>
+
+                    <div id="noFasts" class="text-center py-12 text-gray-500">
+                        <div class="text-4xl mb-4">🙏</div>
+                        <p class="font-garamond text-lg">No active fasting plans yet.</p>
+                        <p class="text-sm">Create your first fasting plan to begin your spiritual journey.</p>
+                    </div>
+                </div>
+
+                <!-- Reflection Journal -->
+                <div id="journalSection" class="bg-white rounded-lg shadow-sm p-6 border border-gray-100 hidden">
+                    <h3 class="text-lg font-garamond font-medium text-deep-blue mb-4">Reflection Journal</h3>
+                    <div id="journalContent">
+                        <!-- Journal entries will be displayed here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Scripture verses for daily rotation
+        const scriptures = [
+            {
+                verse: "When you fast, do not look somber as the hypocrites do... But when you fast, put oil on your head and wash your face, so that it will not be obvious to others that you are fasting, but only to your Father, who is unseen.",
+                reference: "Matthew 6:16-18"
+            },
+            {
+                verse: "Is not this the kind of fasting I have chosen: to loose the chains of injustice and untie the cords of the yoke, to set the oppressed free and break every yoke?",
+                reference: "Isaiah 58:6"
+            },
+            {
+                verse: "So we fasted and petitioned our God about this, and he answered our prayer.",
+                reference: "Ezra 8:23"
+            },
+            {
+                verse: "Then Jesus was led by the Spirit into the wilderness to be tempted by the devil. After fasting forty days and forty nights, he was hungry.",
+                reference: "Matthew 4:1-2"
+            }
+        ];
+
+        // Encouragement quotes
+        const encouragements = [
+            {
+                text: "Fasting is not a tool to pry things out of God's hands or to force God to do our bidding. Fasting is God's chosen way of taking the prayerful heart to deeper levels.",
+                author: "Richard Foster"
+            },
+            {
+                text: "Fasting helps express, deepen, confirm the resolution that we are ready to sacrifice anything, even ourselves to attain what we seek for the kingdom of God.",
+                author: "Andrew Murray"
+            },
+            {
+                text: "The purpose of fasting is to loosen to some degree the ties which bind us to the world of material things and our surroundings as a whole, in order that we may concentrate all our spiritual powers upon the unseen and eternal things.",
+                author: "Ole Hallesby"
+            },
+            {
+                text: "Fasting is a way of saying, 'God, you are enough for me.' It's choosing God over the good gifts He's given us.",
+                author: "John Piper"
+            },
+            {
+                text: "Fasting is not about us getting God to do what we want. Fasting is about us becoming who God wants us to be.",
+                author: "Priscilla Shirer"
+            },
+            {
+                text: "When we fast, we are saying with our whole being that we are desperate for God to move in our lives.",
+                author: "Jentezen Franklin"
+            },
+            {
+                text: "Fasting breaks the spirit of heaviness and ushers in the garment of praise.",
+                author: "Mahesh Chavda"
+            },
+            {
+                text: "The discipline of fasting releases the anointing, the favor, and the blessing of God in the life of a Christian.",
+                author: "Franklin Graham"
+            },
+            {
+                text: "Fasting is calculated to bring a note of urgency and importunity into our praying, and to give force to our pleading in the court of heaven.",
+                author: "Arthur Wallis"
+            },
+            {
+                text: "True fasting is not just the absence of food from the body; it is the presence of the purposes of God in our lives.",
+                author: "Ronnie Floyd"
+            },
+            {
+                text: "Fasting is a constant means of renewing yourself spiritually. It is a way of keeping yourself sensitive to His voice.",
+                author: "Derek Prince"
+            },
+            {
+                text: "When you eliminate food from your equation, your spirit becomes the dominant force in your life.",
+                author: "Jentezen Franklin"
+            },
+            {
+                text: "Fasting is not about impressing God; it's about positioning ourselves to hear from God.",
+                author: "Craig Groeschel"
+            },
+            {
+                text: "The goal of fasting is inner unity. This means hearing but not with the ear; hearing, but not with the understanding; it is hearing with the spirit.",
+                author: "Thomas Merton"
+            },
+            {
+                text: "Fasting is the most powerful spiritual discipline of all the Christian disciplines. Through fasting and prayer, the Holy Spirit can transform your life.",
+                author: "Bill Bright"
+            },
+            {
+                text: "Fasting is about taking our eyes off the things of this world and focusing completely and entirely on God.",
+                author: "Joyce Meyer"
+            },
+            {
+                text: "When we fast, we are choosing to deny ourselves something that is permissible in order to draw closer to God.",
+                author: "Tony Evans"
+            },
+            {
+                text: "Fasting is a way to demonstrate to God, and to ourselves, that we are serious about our relationship with Him.",
+                author: "Charles Stanley"
+            },
+            {
+                text: "The discipline of fasting will give us the strength to say no to our appetites and yes to God.",
+                author: "John MacArthur"
+            },
+            {
+                text: "Fasting is not a way to get God to do what you want. It is a way to become the person God wants you to be.",
+                author: "Max Lucado"
+            }
+        ];
+
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', function() {
+            loadDailyContent();
+            loadFastingPlans();
+            setupEventListeners();
+            
+            // Auto-refresh every 30 seconds to update progress
+            setInterval(function() {
+                loadFastingPlans();
+            }, 30000);
+            
+            // Refresh daily content at midnight
+            const now = new Date();
+            const tomorrow = new Date(now);
+            tomorrow.setDate(now.getDate() + 1);
+            tomorrow.setHours(0, 0, 0, 0);
+            const msUntilMidnight = tomorrow.getTime() - now.getTime();
+            
+            setTimeout(function() {
+                loadDailyContent();
+                // Set up daily refresh
+                setInterval(loadDailyContent, 24 * 60 * 60 * 1000);
+            }, msUntilMidnight);
+        });
+
+        function loadDailyContent() {
+            const today = new Date();
+            const dayOfYear = Math.floor((today - new Date(today.getFullYear(), 0, 0)) / 1000 / 60 / 60 / 24);
+            
+            const scripture = scriptures[dayOfYear % scriptures.length];
+            const encouragement = encouragements[dayOfYear % encouragements.length];
+            
+            document.getElementById('dailyVerse').textContent = scripture.verse;
+            document.getElementById('dailyVerse').nextElementSibling.textContent = scripture.reference;
+            
+            document.getElementById('encouragementText').textContent = encouragement.text;
+            document.getElementById('encouragementText').nextElementSibling.textContent = `- ${encouragement.author}`;
+        }
+
+        function setupEventListeners() {
+            // Fast type change
+            document.getElementById('fastType').addEventListener('change', function() {
+                const customInput = document.getElementById('customFastInput');
+                if (this.value === 'custom') {
+                    customInput.classList.remove('hidden');
+                } else {
+                    customInput.classList.add('hidden');
+                }
+            });
+
+            // Duration change
+            document.getElementById('duration').addEventListener('change', function() {
+                const customInput = document.getElementById('customDurationInput');
+                if (this.value === 'custom-duration') {
+                    customInput.classList.remove('hidden');
+                } else {
+                    customInput.classList.add('hidden');
+                }
+            });
+
+            // Form submission
+            document.getElementById('fastingForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                createFastingPlan();
+            });
+
+            // Clear all button
+            document.getElementById('clearAll').addEventListener('click', function() {
+                if (confirm('Are you sure you want to clear all fasting plans? This cannot be undone.')) {
+                    localStorage.removeItem('fastingPlans');
+                    loadFastingPlans();
+                }
+            });
+
+            // Set default start date to today
+            document.getElementById('startDate').valueAsDate = new Date();
+        }
+
+        function createFastingPlan() {
+            const formData = {
+                id: Date.now(),
+                type: document.getElementById('fastType').value,
+                customType: document.getElementById('customFastText').value,
+                duration: document.getElementById('duration').value,
+                customDuration: document.getElementById('customDurationDays').value,
+                startDate: document.getElementById('startDate').value,
+                purpose: document.getElementById('purpose').value,
+                createdAt: new Date().toISOString(),
+                completed: false,
+                reflections: []
+            };
+
+            // Calculate end date
+            let durationDays = 0;
+            if (formData.duration === 'custom-duration') {
+                durationDays = parseInt(formData.customDuration) || 1;
+            } else {
+                const durationMap = {
+                    '12-hours': 0.5,
+                    '24-hours': 1,
+                    '3-days': 3,
+                    '7-days': 7,
+                    '21-days': 21,
+                    '40-days': 40
+                };
+                durationDays = durationMap[formData.duration] || 1;
+            }
+
+            const startDate = new Date(formData.startDate);
+            const endDate = new Date(startDate);
+            endDate.setDate(startDate.getDate() + Math.floor(durationDays));
+            formData.endDate = endDate.toISOString().split('T')[0];
+
+            // Save to localStorage
+            const plans = JSON.parse(localStorage.getItem('fastingPlans') || '[]');
+            plans.push(formData);
+            localStorage.setItem('fastingPlans', JSON.stringify(plans));
+
+            // Reset form
+            document.getElementById('fastingForm').reset();
+            document.getElementById('startDate').valueAsDate = new Date();
+            document.getElementById('customFastInput').classList.add('hidden');
+            document.getElementById('customDurationInput').classList.add('hidden');
+
+            // Reload display
+            loadFastingPlans();
+        }
+
+        function loadFastingPlans() {
+            const plans = JSON.parse(localStorage.getItem('fastingPlans') || '[]');
+            const container = document.getElementById('activeFasts');
+            const noFasts = document.getElementById('noFasts');
+            const journalSection = document.getElementById('journalSection');
+
+            if (plans.length === 0) {
+                container.innerHTML = '';
+                noFasts.classList.remove('hidden');
+                journalSection.classList.add('hidden');
+                return;
+            }
+
+            noFasts.classList.add('hidden');
+            journalSection.classList.remove('hidden');
+
+            container.innerHTML = plans.map(plan => {
+                const startDate = new Date(plan.startDate);
+                const endDate = new Date(plan.endDate);
+                const today = new Date();
+                const isActive = today >= startDate && today <= endDate;
+                const isCompleted = today > endDate || plan.completed;
+                
+                let progress = 0;
+                if (isActive || isCompleted) {
+                    const totalDays = Math.ceil((endDate - startDate) / (1000 * 60 * 60 * 24));
+                    const daysPassed = Math.min(Math.ceil((today - startDate) / (1000 * 60 * 60 * 24)), totalDays);
+                    progress = Math.max(0, (daysPassed / totalDays) * 100);
+                }
+
+                const fastTypeDisplay = plan.type === 'custom' ? plan.customType : plan.type.replace('-', ' ').replace(/\b\w/g, l => l.toUpperCase());
+
+                return `
+                    <div class="border border-gray-200 rounded-lg p-4 ${isActive ? 'bg-blue-50 border-deep-blue' : isCompleted ? 'bg-green-50 border-green-200' : 'bg-gray-50'}">
+                        <div class="flex justify-between items-start mb-3">
+                            <div>
+                                <h3 class="font-garamond font-medium text-lg text-gray-800">${fastTypeDisplay}</h3>
+                                <p class="text-sm text-gray-600">${startDate.toLocaleDateString()} - ${endDate.toLocaleDateString()}</p>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                ${isActive ? '<span class="px-2 py-1 bg-deep-blue text-white text-xs rounded-full">Active</span>' : ''}
+                                ${isCompleted ? '<span class="px-2 py-1 bg-green-500 text-white text-xs rounded-full">Completed</span>' : ''}
+                                <button onclick="deletePlan(${plan.id})" class="text-gray-400 hover:text-red-500 transition-colors">
+                                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        ${plan.purpose ? `<p class="text-sm text-gray-700 mb-3 font-garamond italic">"${plan.purpose}"</p>` : ''}
+                        
+                        <div class="mb-3">
+                            <div class="flex justify-between text-sm text-gray-600 mb-1">
+                                <span>Progress</span>
+                                <span>${Math.round(progress)}%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-gradient-to-r from-deep-purple to-gold h-2 rounded-full transition-all duration-500" style="width: ${progress}%"></div>
+                            </div>
+                        </div>
+                        
+                        ${(isActive || isCompleted) ? `
+                            <button onclick="openReflection(${plan.id})" class="text-sm text-deep-purple hover:text-purple-700 transition-colors font-medium">
+                                ${plan.reflections.length > 0 ? 'View' : 'Add'} Reflection
+                            </button>
+                        ` : ''}
+                    </div>
+                `;
+            }).join('');
+
+            loadJournalEntries(plans);
+        }
+
+        function loadJournalEntries(plans) {
+            const journalContent = document.getElementById('journalContent');
+            const allReflections = plans.flatMap(plan => 
+                plan.reflections.map(reflection => ({
+                    ...reflection,
+                    planId: plan.id,
+                    planType: plan.type === 'custom' ? plan.customType : plan.type.replace('-', ' ').replace(/\b\w/g, l => l.toUpperCase())
+                }))
+            ).sort((a, b) => new Date(b.date) - new Date(a.date));
+
+            if (allReflections.length === 0) {
+                journalContent.innerHTML = '<p class="text-gray-500 text-center py-4">No reflections yet. Add your first reflection to begin journaling your fasting journey.</p>';
+                return;
+            }
+
+            journalContent.innerHTML = allReflections.map(reflection => `
+                <div class="border-l-4 border-gold pl-4 mb-4 pb-4 border-b border-gray-100 last:border-b-0">
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="font-medium text-gray-800">${reflection.planType}</h4>
+                        <span class="text-sm text-gray-500">${new Date(reflection.date).toLocaleDateString()}</span>
+                    </div>
+                    <p class="text-gray-700 font-garamond">${reflection.content}</p>
+                </div>
+            `).join('');
+        }
+
+        function openReflection(planId) {
+            const plans = JSON.parse(localStorage.getItem('fastingPlans') || '[]');
+            const plan = plans.find(p => p.id === planId);
+            
+            const reflection = prompt('Share your reflection on this fasting experience:\n\nWhat is God revealing to you? How are you growing spiritually?');
+            
+            if (reflection && reflection.trim()) {
+                plan.reflections.push({
+                    date: new Date().toISOString(),
+                    content: reflection.trim()
+                });
+                
+                localStorage.setItem('fastingPlans', JSON.stringify(plans));
+                loadFastingPlans();
+            }
+        }
+
+        function deletePlan(planId) {
+            if (confirm('Are you sure you want to delete this fasting plan?')) {
+                const plans = JSON.parse(localStorage.getItem('fastingPlans') || '[]');
+                const updatedPlans = plans.filter(p => p.id !== planId);
+                localStorage.setItem('fastingPlans', JSON.stringify(updatedPlans));
+                loadFastingPlans();
+            }
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'980a5d8bb613dd1d',t:'MTc1ODEzMDU4Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
